@@ -1,0 +1,215 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+    @page { size: 1280px 720px; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; color: #0F172A; background: #fff; }
+    .slide { width: 1280px; height: 720px; padding: 36px 46px 28px; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; position: relative; overflow: hidden; background: #F8FAFC; }
+    .slide:last-child { page-break-after: auto; }
+    .cover { padding: 0; background: #071928; color: #fff; }
+    .cover-bg { position: absolute; inset: 0; }
+    .cover-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.48; }
+    .cover-veil { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(7,25,40,0.92), rgba(11,74,111,0.55)); }
+    .cover-inner { position: relative; z-index: 2; padding: 96px 64px; max-width: 920px; }
+    .cover-pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(52,211,153,.18); color: #6EE7B7; border: 1px solid rgba(52,211,153,.4); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    .cover-inner h1 { font-size: 46px; line-height: 1.15; margin: 0 0 18px; }
+    .cover-inner p { font-size: 19px; line-height: 1.55; color: #CBD5E1; margin: 0 0 28px; }
+    .cover-meta { display: flex; gap: 24px; font-size: 14px; color: #94A3B8; font-weight: 600; }
+    .cover-foot { position: relative; z-index: 2; padding: 0 64px 24px; color: #94A3B8 !important; border-top-color: rgba(255,255,255,0.16) !important; }
+    .s-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0B4A6F; padding-bottom: 12px; gap: 20px; }
+    .s-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #0B4A6F; margin-bottom: 4px; }
+    .s-title { margin: 0; font-size: 24px; line-height: 1.25; color: #0F172A; }
+    .s-badge { background: #E0F2FE; color: #0B4A6F; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .s-body { flex: 1; padding: 18px 0; display: flex; flex-direction: column; justify-content: center; }
+    .s-foot { display: flex; justify-content: space-between; font-size: 11.5px; color: #64748B; border-top: 1px solid #CBD5E1; padding-top: 8px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+    .kbox { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; }
+    .kbox small { display: block; font-size: 11.5px; font-weight: 700; color: #64748B; text-transform: uppercase; }
+    .kbox b { display: block; font-size: 32px; margin: 6px 0 4px; color: #0F172A; }
+    .kbox b.red { color: #DC2626; }
+    .kbox span { font-size: 12px; color: #475569; }
+    .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .box { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; }
+    .box.accent { background: #F0FDF4; border-color: #A7F3D0; }
+    .box h3 { margin: 0 0 8px; font-size: 15.5px; color: #0B4A6F; }
+    .box p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #334155; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; font-size: 12.5px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+    th { background: #F1F5F9; font-weight: 700; font-size: 11.5px; color: #475569; text-transform: uppercase; }
+    .rag { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .rag.green { background: #D1FAE5; color: #065F46; }
+    .rag.amber { background: #FEF3C7; color: #92400E; }
+    .rag.red { background: #FEE2E2; color: #991B1B; }
+    .lbar { margin-bottom: 14px; }
+    .ltop { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+    .track { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .track i { display: block; height: 100%; background: #0B4A6F; border-radius: 999px; }
+    .slide-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
+    </style></head><body>
+    <section class="slide cover">
+      <div class="cover-bg"><img src="file:///Users/aluazogmailcomazozalhrbe/.gemini/antigravity/scratch/ai-risk-cmdb-continuity/assets/hero-ai-resilience.jpg" alt=""></div>
+      <div class="cover-veil"></div>
+      <div class="cover-inner">
+        <span class="cover-pill">Portfolio Case Study · 100% Synthetic KSA AI Center Dataset</span>
+        <h1>AI Risk Governance, BIA &amp; CMDB Continuity Blueprint</h1>
+        <p>Integrating ISO 31000 Enterprise Risk Registers, ISO 22301 Business Impact Analysis (RTO/RPO &amp; DRP Failover), KRI Thresholds, and CMDB Dependency Modeling.</p>
+        <div class="cover-meta">
+          <span>Prepared by Abdulaziz Auqab Alharbi</span>
+          <span>18 CMDB Assets · 14 Risks · 8 KRIs</span>
+        </div>
+      </div>
+      <footer class="s-foot cover-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — Zero real organizational or operational data</span>
+        <span>Slide 1 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">01 · Executive Summary (SCQA)</div>
+          <h1 class="s-title">Center Readiness Stands at 73.7/100, Yet 3 Tier-1 Assets Breach RTO or 90-Day Drill SLAs</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body">
+        <div class="kpi-row">
+          <div class="kbox"><small>Readiness Index</small><b>73.7/100</b><span>Weighted CMDB + RTO + KRI</span></div>
+          <div class="kbox"><small>Tier-1 RTO Met</small><b>70%</b><span>7 of 10 Tier-1 assets</span></div>
+          <div class="kbox"><small>Inherent → Residual Cut</small><b>-58.4%</b><span>Across 14 ISO 31000 risks</span></div>
+          <div class="kbox"><small>Overdue DRP Drills</small><b class="red">3</b><span>CMDB-04, CMDB-06, CMDB-10</span></div>
+        </div>
+        <div class="cols-2">
+          <div class="box"><h3>Situation &amp; Complication</h3><p>Mission-critical AI inference, sovereign lakehouse data, and national decision APIs rely on tightly coupled identity and storage layers. While security controls cut overall inherent risk by 58.4%, three Tier-1 nodes exceed either target RTO (2.0h) or quarterly DRP testing thresholds.</p></div>
+          <div class="box accent"><h3>Executive Recommendation</h3><p>Prioritize 90-day warm-standby failover drills on Primary GPU Inference (<strong>CMDB-10</strong>) and synchronous WAL replication on the Sovereign Lakehouse (<strong>CMDB-06</strong>) to close 100% of Tier-1 recovery gaps within one quarter.</p></div>
+        </div></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 2 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">02 · Key Risk Indicators (KRIs)</div>
+          <h1 class="s-title">2 KRIs Trigger Red Escalation: Tier-1 Failover Time (2.9h vs 2.0h) &amp; Overdue DRP Drills (3 Assets)</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><table><thead><tr><th>KRI</th><th>Indicator Definition</th><th>Current</th><th>Green Target</th><th>Status</th></tr></thead><tbody><tr><td><strong>KRI-01</strong></td><td>Tier-1 DRP Mean Failover Time vs 2.0h Target</td><td>2.9 hrs</td><td>≤ 2 hrs</td><td><span class='rag red'>RED</span></td></tr><tr><td><strong>KRI-02</strong></td><td>Overdue Tier-1 DRP Drills (&gt; 90 Days)</td><td>3 assets</td><td>≤ 0 assets</td><td><span class='rag red'>RED</span></td></tr><tr><td><strong>KRI-03</strong></td><td>Lakehouse Backup Sync RPO Lag</td><td>20 mins</td><td>≤ 15 mins</td><td><span class='rag amber'>AMBER</span></td></tr><tr><td><strong>KRI-04</strong></td><td>Core Identity &amp; Network Availability (30d)</td><td>99.96 %</td><td>≥ 99.95 %</td><td><span class='rag green'>GREEN</span></td></tr><tr><td><strong>KRI-05</strong></td><td>AI Guardrail Intervention &amp; Drift Rate</td><td>1.4 %</td><td>≤ 1.5 %</td><td><span class='rag green'>GREEN</span></td></tr><tr><td><strong>KRI-06</strong></td><td>PDPL Unmasked PII Gate Blocks</td><td>0 incidents</td><td>≤ 0 incidents</td><td><span class='rag green'>GREEN</span></td></tr><tr><td><strong>KRI-07</strong></td><td>GPU Hot-Spare Capacity Buffer</td><td>8 %</td><td>≥ 10 %</td><td><span class='rag amber'>AMBER</span></td></tr><tr><td><strong>KRI-08</strong></td><td>CMDB Dependency Reconciliation Coverage</td><td>94.5 %</td><td>≥ 95 %</td><td><span class='rag amber'>AMBER</span></td></tr></tbody></table></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 3 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">03 · ITIL CMDB Architecture Inventory</div>
+          <h1 class="s-title">18 CMDB Assets Span 4 Dependency Layers, Concentrating Hourly Exposure in Identity &amp; Compute</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><div class="cols-2">
+          <div class="box"><h3>Layer Resilience &amp; Hourly Outage Cost</h3><div class='lbar'><div class='ltop'><span>Identity, API &amp; Network (5 assets)</span><span>87.2/100 · SAR 760K/hr</span></div><div class='track'><i style='width:87.2%'></i></div></div><div class='lbar'><div class='ltop'><span>Data &amp; Feature Platforms (4 assets)</span><span>82/100 · SAR 460K/hr</span></div><div class='track'><i style='width:82%'></i></div></div><div class='lbar'><div class='ltop'><span>AI Compute &amp; Models (5 assets)</span><span>79.4/100 · SAR 576K/hr</span></div><div class='track'><i style='width:79.4%'></i></div></div><div class='lbar'><div class='ltop'><span>Core Operations &amp; Governance (4 assets)</span><span>89.3/100 · SAR 455K/hr</span></div><div class='track'><i style='width:89.3%'></i></div></div></div>
+          <div class="box"><img src="file:///Users/aluazogmailcomazozalhrbe/.gemini/antigravity/scratch/ai-risk-cmdb-continuity/assets/cmdb-topology-visual.jpg" class="slide-img" alt=""><p style="margin-top:10px;font-size:12px">Foundational Identity (CMDB-01) and Optical Backbone (CMDB-02) anchor all upstream-to-downstream service trees across the synthetic center.</p></div>
+        </div></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 4 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">04 · ISO 22301 RTO / RPO Compliance Audit</div>
+          <h1 class="s-title">Three Tier-1 Assets Account for 100% of RTO Gaps and Stale DRP Tests (&gt; 90 Days)</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><table><thead><tr><th>Asset</th><th>System Name</th><th>Target RTO</th><th>Actual DRP</th><th>Last Drill</th><th>Hourly Impact</th></tr></thead><tbody><tr><td><strong>CMDB-04</strong></td><td>HSM Key Vault &amp; Secrets Management</td><td>1.5h</td><td><strong>2.1h</strong></td><td>108 days</td><td>SAR 140K/hr</td></tr><tr><td><strong>CMDB-06</strong></td><td>Sovereign Data Lakehouse &amp; Catalog</td><td>2h</td><td><strong>2.6h</strong></td><td>96 days</td><td>SAR 165K/hr</td></tr><tr><td><strong>CMDB-10</strong></td><td>Primary Sovereign GPU Inference Cluster</td><td>2h</td><td><strong>2.9h</strong></td><td>115 days</td><td>SAR 225K/hr</td></tr></tbody></table>
+        <div class="box" style="margin-top:14px"><h3>Remediation Action</h3><p>All other 15 CMDB assets meet RTO targets and hold current drill logs (19–88 days). Focusing engineering sprints strictly on CMDB-04, CMDB-06, and CMDB-10 closes every compliance breach.</p></div></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 5 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">05 · ISO 22301 BIA Blast-Radius Simulation</div>
+          <h1 class="s-title">Zero-Trust SSO Failure Propagates to 13 Downstream Assets (SAR 2.95M Loss in 4 Hours)</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><table><thead><tr><th>Simulated Disruption Scenario</th><th>Blast Radius</th><th>RTO Breaches</th><th>Total BIA Loss</th><th>Risks Triggered</th></tr></thead><tbody><tr><td><strong>Identity / SSO Outage (CMDB-01 · 4h Degraded)</strong></td><td>13 assets</td><td>6 breaches</td><td>SAR 2.95M</td><td>11 risks</td></tr><tr><td><strong>GPU Inference Failover (CMDB-10 · 4h Degraded)</strong></td><td>4 assets</td><td>3 breaches</td><td>SAR 1.53M</td><td>7 risks</td></tr><tr><td><strong>GPU Inference Manual Recovery (CMDB-10 · 6h Manual)</strong></td><td>4 assets</td><td>3 breaches</td><td>SAR 3.18M</td><td>7 risks</td></tr><tr><td><strong>Data Lakehouse RPO Lag (CMDB-06 · 8h Degraded)</strong></td><td>11 assets</td><td>7 breaches</td><td>SAR 4.88M</td><td>11 risks</td></tr></tbody></table>
+        <div class="cols-2" style="margin-top:14px">
+          <div class="box"><h3>Key Finding #1: Highest Dependency Fan-Out</h3><p>CMDB-01 triggers 13 downstream assets immediately, making automated certificate &amp; break-glass resilience non-negotiable.</p></div>
+          <div class="box"><h3>Key Finding #2: Steepest Per-Hour Loss</h3><p>Manual GPU fallback over 6h reaches SAR 3.18M across inference microservices and CV pipelines.</p></div>
+        </div></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 6 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">06 · ISO 31000 Control Effectiveness</div>
+          <h1 class="s-title">Preventive &amp; Detective Controls Reduce Portfolio Risk Exposure by 58.4% Across 5 Domains</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><table><thead><tr><th>Risk Domain</th><th>Count</th><th>Avg Inherent</th><th>Avg Residual</th><th>Risk Cut</th></tr></thead><tbody><tr><td><strong>Infrastructure &amp; DRP</strong></td><td>4</td><td>17.0</td><td>8.2</td><td>-51.5%</td></tr><tr><td><strong>Cyber &amp; Identity</strong></td><td>3</td><td>15.7</td><td>6.7</td><td>-57.4%</td></tr><tr><td><strong>AI &amp; Model Ops</strong></td><td>3</td><td>14.7</td><td>6.0</td><td>-59.1%</td></tr><tr><td><strong>Data Governance &amp; PDPL</strong></td><td>2</td><td>14.5</td><td>4.0</td><td>-72.4%</td></tr><tr><td><strong>Third-Party &amp; Vendor</strong></td><td>2</td><td>15.5</td><td>6.0</td><td>-61.3%</td></tr></tbody></table></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 7 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">07 · Escalated Risks &amp; Contingency Plans</div>
+          <h1 class="s-title">Top 4 Residual Risks Target Failover Automation, HSM Quorum Drills, and Hot-Spare Capacity</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><table><thead><tr><th>ID</th><th>Risk Title</th><th>Inherent → Residual</th><th>BCP / DRP Contingency Control</th></tr></thead><tbody><tr><td><strong>RSK-01</strong></td><td>GPU Cluster Thermal / Power Failover Delay Beyond Tier-1 RTO</td><td>20 → <strong>12</strong></td><td>Pre-warm secondary-region inference pool (35% capacity) with automated DNS weight shift under 90 min.</td></tr><tr><td><strong>RSK-02</strong></td><td>HSM Key Vault Failover Lag Blocking Lakehouse Decryption</td><td>20 → <strong>12</strong></td><td>Execute split-quorum HSM replication test quarterly and pre-stage sealed recovery tokens.</td></tr><tr><td><strong>RSK-03</strong></td><td>Sovereign Data Lakehouse Snapshot Replication Drift</td><td>16 → <strong>9</strong></td><td>Enable synchronous WAL shipping for Tier-1 schemas and automate 15-minute RPO drift alerts.</td></tr><tr><td><strong>RSK-07</strong></td><td>GPU Vendor Firmware Patch Regression &amp; Supply Bottleneck</td><td>16 → <strong>8</strong></td><td>Maintain 8% hot-spare hardware buffer and canary staging node prior to fleet rollouts.</td></tr></tbody></table></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 8 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">08 · 90-Day ISO 22301 &amp; 31000 Execution Roadmap</div>
+          <h1 class="s-title">Three Sequenced Sprints Lift Tier-1 RTO Compliance from 70% to 100% Within One Quarter</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><div class="cols-3">
+          <div class="box"><h3>Days 1–30: Immediate Closure</h3><p>• Execute split-quorum HSM recovery drill (CMDB-04)<br>• Automate 15-min synchronous WAL replication alerts (CMDB-06)<br>• Enforce 30-day ACME cert automation (CMDB-01)</p></div>
+          <div class="box"><h3>Days 31–60: Failover &amp; Capacity</h3><p>• Validate 35% warm-standby GPU failover under 90m (CMDB-10)<br>• Maintain 8–10% GPU hot-spare buffer<br>• Weekly automated service-mesh vs CMDB graph sync</p></div>
+          <div class="box"><h3>Days 61–90: Assurance &amp; PDPL</h3><p>• Full cross-layer tabletop + live DRP failover simulation<br>• Quarterly BIA ownership attestation via GRC store (CMDB-17)<br>• Maintain 0 unmasked PII gate bypasses (KRI-06)</p></div>
+        </div></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 9 / 10</span>
+      </footer>
+    </section>
+    <section class="slide ">
+      <header class="s-head">
+        <div>
+          <div class="s-kicker">09 · Risk Committee Sign-Off &amp; Portfolio Note</div>
+          <h1 class="s-title">Risk Committee Approves 90-Day DRP Sprint &amp; Monthly KRI Escalation Cadence</h1>
+        </div>
+        <div class="s-badge">Synthetic KSA AI Center Case Study</div>
+      </header>
+      <div class="s-body"><div class="cols-2">
+          <div class="box accent"><h3>Decision Items Requested</h3><p>1. Authorize Priority-1 DRP engineering window for CMDB-10, CMDB-06, and CMDB-04.<br>2. Adopt 2.0h Tier-1 failover &amp; 90-day drill thresholds as mandatory KRIs.<br>3. Link quarterly BIA sign-offs to CMDB asset relationship audits.</p></div>
+          <div class="box"><h3>Portfolio Case Study Disclosure</h3><p>This interactive web command center and 10-slide pack were engineered on a <strong>100% Synthetic KSA AI Center Dataset</strong> by Abdulaziz Auqab Alharbi to demonstrate ISO 31000, ISO 22301, CMDB dependency mapping, and KRI reporting capabilities.</p></div>
+        </div></div>
+      <footer class="s-foot">
+        <span>Illustrative / Synthetic KSA AI Center Dataset — ISO 31000 · ISO 22301 · ITIL CMDB (Portfolio Case Study)</span>
+        <span>Slide 10 / 10</span>
+      </footer>
+    </section></body></html>

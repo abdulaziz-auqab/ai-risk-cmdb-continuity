@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KSA AI Risk, BIA &amp; CMDB Continuity Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4A6F'/%3E%3Cpath d='M16 6L24 10V16C24 21 20.5 25 16 26.5C11.5 25 8 21 8 16V10L16 6Z' fill='%2334D399'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="disclosure-bar" data-i18n="disclosure">
+    <strong>Portfolio Case Study · 100% Synthetic KSA AI Center Dataset</strong> (ISO 31000 · ISO 22301 · CMDB)
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark">RC</div>
+        <div>
+          <h1 data-i18n="brandTitle">AI Risk, BIA &amp; CMDB Continuity Command Center</h1>
+          <p data-i18n="brandSub">ISO 31000 ERM · ISO 22301 BIA / BCP / DRP · Dependency Impact Simulator</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="flashBtn" data-i18n="btnFlash">Risk Committee Flash Report</button>
+        <a class="btn primary" href="docs/AI_Risk_CMDB_Continuity_Deck.pdf" target="_blank" rel="noopener" data-i18n="btnDeck">10-Slide Executive PDF</a>
+        <button type="button" class="btn" id="langBtn" data-i18n="btnLang">العربية RTL</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="Dashboard sections">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="overview" data-i18n="tabOverview">Executive Overview &amp; KRIs</button>
+      <button type="button" class="tab-btn" data-tab="cmdb" data-i18n="tabCmdb">CMDB Assets &amp; Dependency Graph</button>
+      <button type="button" class="tab-btn" data-tab="sim" data-i18n="tabSim">ISO 22301 BIA &amp; DRP Simulator</button>
+      <button type="button" class="tab-btn" data-tab="risks" data-i18n="tabRisks">ISO 31000 Risk Register &amp; Heatmap</button>
+      <button type="button" class="tab-btn" data-tab="method" data-i18n="tabMethod">Methodology &amp; Synthetic Disclosure</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="panel-view active">
+      <div class="answer-banner">
+        <div>
+          <span class="answer-pill" data-i18n="bannerPill">Answer-First Executive Summary · Synthetic KSA AI Center Model</span>
+          <h2 data-i18n="bannerHeading">Core infrastructure readiness is 73.7/100, but 3 Tier-1 assets exceed RTO/DRP test windows.</h2>
+          <p data-i18n="bannerBody"></p>
+        </div>
+        <div class="banner-media">
+          <img src="assets/hero-ai-resilience.jpg" alt="Conceptual architectural pavilion for AI governance and operational resilience">
+          <span class="media-tag" data-i18n="visualTag">Conceptual Visual · Synthetic KSA Dataset</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiReadiness">Center Readiness Index</div>
+          <div class="kpi-val" id="kpiReadiness">--</div>
+          <div class="kpi-sub" data-i18n="kpiReadinessSub">Weighted CMDB + RTO + KRI score</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiRto">Tier-1 RTO Compliance</div>
+          <div class="kpi-val" id="kpiRto">--</div>
+          <div class="kpi-sub" id="kpiRtoSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiRisks">High Residual Risks</div>
+          <div class="kpi-val" id="kpiRisks">--</div>
+          <div class="kpi-sub" id="kpiRisksSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiSim">4h GPU Outage BIA Impact</div>
+          <div class="kpi-val" id="kpiSim">--</div>
+          <div class="kpi-sub" id="kpiSimSub">--</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="kriTitle">Live Key Risk Indicators (KRIs)</h2>
+            <p class="card-sub" data-i18n="kriSub"></p>
+          </div>
+        </div>
+        <div class="kri-grid" id="kriGrid"></div>
+      </div>
+
+      <div class="grid-12-5">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="layerTitle">Architecture Layer Resilience &amp; Financial Exposure</h2>
+              <p class="card-sub" data-i18n="layerSub"></p>
+            </div>
+          </div>
+          <div id="layerBars"></div>
+        </div>
+        <div class="card">
+          <div class="banner-media" style="margin-bottom:12px">
+            <img src="assets/cmdb-topology-visual.jpg" alt="Conceptual modular CMDB node topology visual">
+            <span class="media-tag" data-i18n="visualTag">Conceptual Visual · Synthetic KSA Dataset</span>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.6">
+            Zero-Trust Identity (<strong>CMDB-01</strong>) and Sovereign Data Lakehouse (<strong>CMDB-06</strong>) carry the largest downstream blast radius across AI inference and national decision microservices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CMDB -->
+    <section id="tab-cmdb" class="panel-view">
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="cmdbGraphTitle">Interactive CMDB Layered Dependency Graph (DAG)</h2>
+            <p class="card-sub" data-i18n="cmdbGraphSub"></p>
+          </div>
+        </div>
+        <div class="svg-box"><svg id="cmdbSvg" role="img" aria-label="CMDB Dependency Graph"></svg></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="cmdbTableTitle">CMDB Asset Inventory (18 Critical Assets)</h2>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" class="input" id="cmdbSearch" placeholder="Search asset ID, name, or owner...">
+          <select class="select" id="cmdbLayer"><option value="all" data-i18n="allLayers">All Infrastructure Layers</option></select>
+          <select class="select" id="cmdbTier">
+            <option value="all" data-i18n="allTiers">All Criticality Tiers</option>
+            <option value="Tier 1">Tier 1 Mission-Critical</option>
+            <option value="Tier 2">Tier 2 Business-Critical</option>
+            <option value="Tier 3">Tier 3 Operational</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Asset Name</th><th>Tier</th><th>RTO Target / DRP</th><th>Last Drill</th><th>Impact (SAR/hr)</th><th>Status</th></tr>
+            </thead>
+            <tbody id="cmdbTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SIMULATOR -->
+    <section id="tab-sim" class="panel-view">
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="simTitle">ISO 22301 Business Impact Analysis (BIA) &amp; DRP Failover Simulator</h2>
+            <p class="card-sub" data-i18n="simSub"></p>
+          </div>
+        </div>
+        <div class="preset-row" id="presetRow"></div>
+        <div class="sim-controls">
+          <div class="control-group">
+            <label for="simAsset" data-i18n="simAssetLabel">Triggering CMDB Failure Asset</label>
+            <select class="select" id="simAsset" style="width:100%"></select>
+          </div>
+          <div class="control-group">
+            <label for="simHours"><span data-i18n="simDurLabel">Simulated Outage Duration</span>: <strong id="simHoursVal">4 hrs</strong></label>
+            <input type="range" class="range" id="simHours" min="1" max="24" step="1" value="4">
+          </div>
+          <div class="control-group">
+            <label for="simMode" data-i18n="simModeLabel">DRP Failover Posture</label>
+            <select class="select" id="simMode" style="width:100%">
+              <option value="full" data-i18n="modeFull">Automated Full Failover (0.35x)</option>
+              <option value="degraded" data-i18n="modeDegraded" selected>Degraded Failover (0.72x)</option>
+              <option value="manual" data-i18n="modeManual">Manual Fallback Recovery (1.00x)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Cascading Assets Hit</div><div class="kpi-val" id="simImpactedCount">--</div></div>
+          <div class="kpi-card"><div class="kpi-label">RTO Target Breaches</div><div class="kpi-val" id="simBreachedCount">--</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Simulated BIA Loss</div><div class="kpi-val" id="simTotalLoss">--</div></div>
+          <div class="kpi-card"><div class="kpi-label">Triggered Risks</div><div class="kpi-val" id="simTriggeredRisks">--</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px" data-i18n="simLossTitle">Cumulative BIA Financial Loss Trajectory</h2>
+          <div class="svg-box"><svg id="lossSvg" role="img" aria-label="BIA Loss Curve"></svg></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px" data-i18n="simImpactTableTitle">Cascading Affected CMDB Assets</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Asset</th><th>Cascade</th><th>Eff. Hrs</th><th>BIA Loss</th><th>RTO</th></tr></thead>
+              <tbody id="simTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RISK REGISTER -->
+    <section id="tab-risks" class="panel-view">
+      <div class="grid-12-5">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="hmTitle">ISO 31000 5x5 Risk Matrix</h2>
+              <p class="card-sub" data-i18n="hmSub"></p>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn" id="btnInherent" data-i18n="btnInherent">Inherent Risk</button>
+              <button type="button" class="btn active" id="btnResidual" data-i18n="btnResidual">Residual Risk</button>
+            </div>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px" data-i18n="riskTableTitle">Filter Risk Register</h2>
+          <select class="select" id="riskCategory" style="width:100%;margin-bottom:12px">
+            <option value="all" data-i18n="allCats">All Categories</option>
+          </select>
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin:0">
+            Click any Likelihood × Impact cell in the 5×5 matrix to isolate risks at that exact severity, or switch to Inherent Risk to verify control effectiveness (-58.4% reduction).
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Risk &amp; Contingency Plan</th><th>Category</th><th>CMDB Assets</th><th>Score &amp; Treatment</th><th>KRI</th></tr></thead>
+            <tbody id="riskTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: METHODOLOGY -->
+    <section id="tab-method" class="panel-view">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" data-i18n="methodTitle">ISO 31000, ISO 22301 &amp; CMDB Governance Methodology</h2>
+          <p class="card-sub" data-i18n="methodSub" style="margin-bottom:14px"></p>
+          <ul style="font-size:13.5px;line-height:1.7;color:var(--ink-2);padding-inline-start:18px;margin:0">
+            <li><strong>ISO 31000 Risk Scoring:</strong> Risk Score = Likelihood (1–5) × Impact (1–5), tracked pre-control (Inherent) and post-control (Residual) with linked contingency plans.</li>
+            <li><strong>ISO 22301 BIA &amp; DRP:</strong> Evaluates Recovery Time Objective (RTO) and Recovery Point Objective (RPO) against actual tested DRP failover latency and hourly financial disruption.</li>
+            <li><strong>CMDB BFS Blast Radius:</strong> Traverses directed acyclic asset dependencies (`dependsOn`) to quantify downstream operational cascade under Full (0.35×), Degraded (0.72×), and Manual (1.00×) failover postures.</li>
+            <li><strong>KRI Thresholds:</strong> Automated Green / Amber / Red early-warning triggers mapped to physical risk owners.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="card-title" data-i18n="authorTitle">Built by Abdulaziz Auqab Alharbi</h2>
+          <p style="font-size:13.5px;line-height:1.7;color:var(--ink-2);margin-top:10px" data-i18n="authorBody"></p>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:14px">
+            <strong>Notice:</strong> All asset IDs, SAR downtime estimates, risk registers, and KRI figures are 100% synthetic portfolio demonstration data created to showcase methodology and tooling capabilities.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footerLeft">Illustrative / Synthetic KSA AI Center Dataset — Portfolio Case Study.</span>
+    <span data-i18n="footerRight">ISO 31000 · ISO 22301 · ITIL CMDB</span>
+  </footer>
+
+  <!-- Asset Detail Drawer -->
+  <div class="drawer-backdrop" id="assetDrawer">
+    <div class="drawer">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+        <button type="button" class="btn" id="closeDrawer" data-i18n="btnClose">Close</button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Risk Committee Flash Report Modal -->
+  <div class="modal-backdrop" id="flashModal">
+    <div class="modal">
+      <div class="card-head no-print">
+        <h2 class="card-title" data-i18n="flashTitle">Monthly Risk &amp; Continuity Committee Flash Report</h2>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn primary" id="printFlash" data-i18n="btnPrint">Print / Save 1-Page PDF</button>
+          <button type="button" class="btn" id="closeFlash" data-i18n="btnClose">Close</button>
+        </div>
+      </div>
+      <div id="flashContent"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
